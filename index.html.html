@@ -1,0 +1,1107 @@
+
+<h2 class="sr-only">Sector Seven — Sistem Manajemen Operasional & Keuangan</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --s7-bg:#0a0a0f;--s7-surface:#111118;--s7-card:#16161f;--s7-border:#2a2a38;
+  --s7-accent:#e8b84b;--s7-accent2:#4be8b8;--s7-accent3:#b84be8;
+  --s7-text:#f0eee8;--s7-muted:#888890;--s7-danger:#e84b4b;--s7-success:#4be87a;--s7-warn:#e8b84b;
+  --s7-blue:#4b9be8;--s7-font:'DM Mono',monospace;
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+body,#app{background:var(--s7-bg);color:var(--s7-text);font-family:'Space Grotesk',sans-serif;min-height:600px;}
+#app{display:flex;flex-direction:column;}
+
+.topbar{background:var(--s7-surface);border-bottom:1px solid var(--s7-border);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem;height:52px;flex-shrink:0;}
+.logo{font-family:'DM Mono',monospace;font-weight:500;font-size:13px;color:var(--s7-accent);letter-spacing:.15em;white-space:nowrap;}
+.logo span{color:var(--s7-muted);}
+.nav-tabs{display:flex;gap:2px;flex:1;overflow-x:auto;}
+.nav-tab{background:none;border:none;color:var(--s7-muted);font-family:inherit;font-size:12px;padding:6px 14px;cursor:pointer;border-radius:6px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:all .15s;}
+.nav-tab:hover{color:var(--s7-text);background:rgba(255,255,255,.05);}
+.nav-tab.active{color:var(--s7-accent);background:rgba(232,184,75,.1);}
+.nav-tab i{font-size:14px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--s7-success);flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.main{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:220px;background:var(--s7-surface);border-right:1px solid var(--s7-border);padding:1rem .75rem;flex-shrink:0;overflow-y:auto;}
+.sb-section{font-size:10px;letter-spacing:.12em;color:var(--s7-muted);margin:1rem 0 .4rem;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--s7-muted);transition:all .15s;border:none;background:none;width:100%;text-align:left;}
+.sb-item:hover{color:var(--s7-text);background:rgba(255,255,255,.04);}
+.sb-item.active{color:var(--s7-accent);background:rgba(232,184,75,.08);}
+.sb-item i{font-size:15px;width:18px;}
+.sb-badge{margin-left:auto;background:var(--s7-danger);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;font-family:'DM Mono',monospace;}
+
+.content{flex:1;overflow-y:auto;padding:1.5rem;}
+.page{display:none;animation:fadeIn .2s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.page-title{font-size:18px;font-weight:600;margin-bottom:.25rem;}
+.page-sub{font-size:12px;color:var(--s7-muted);margin-bottom:1.5rem;font-family:'DM Mono',monospace;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1rem;}
+
+.card{background:var(--s7-card);border:1px solid var(--s7-border);border-radius:12px;padding:1rem 1.25rem;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.card-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s7-muted);font-family:'DM Mono',monospace;}
+.metric-card{background:var(--s7-card);border:1px solid var(--s7-border);border-radius:10px;padding:.875rem 1rem;}
+.metric-label{font-size:11px;color:var(--s7-muted);margin-bottom:.35rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+.metric-val{font-size:22px;font-weight:600;line-height:1;font-family:'DM Mono',monospace;}
+.metric-val.accent{color:var(--s7-accent);}
+.metric-val.success{color:var(--s7-success);}
+.metric-val.danger{color:var(--s7-danger);}
+.metric-val.blue{color:var(--s7-blue);}
+.metric-sub{font-size:11px;color:var(--s7-muted);margin-top:.35rem;}
+
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{padding:8px 10px;text-align:left;color:var(--s7-muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--s7-border);font-weight:400;font-family:'DM Mono',monospace;}
+td{padding:8px 10px;border-bottom:1px solid rgba(42,42,56,.5);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;font-weight:500;}
+.badge-success{background:rgba(75,232,122,.12);color:var(--s7-success);}
+.badge-danger{background:rgba(232,75,75,.12);color:var(--s7-danger);}
+.badge-warn{background:rgba(232,184,75,.12);color:var(--s7-warn);}
+.badge-info{background:rgba(75,155,232,.12);color:var(--s7-blue);}
+.badge-purple{background:rgba(184,75,232,.12);color:var(--s7-accent3);}
+
+.btn{border:none;border-radius:7px;padding:7px 14px;font-family:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;}
+.btn-primary{background:var(--s7-accent);color:#0a0a0f;font-weight:600;}
+.btn-primary:hover{background:#f0c55a;}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--s7-text);border:1px solid var(--s7-border);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+.btn-danger{background:rgba(232,75,75,.15);color:var(--s7-danger);border:1px solid rgba(232,75,75,.3);}
+.btn-danger:hover{background:rgba(232,75,75,.25);}
+.btn-sm{padding:4px 10px;font-size:11px;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;}
+.form-group{display:flex;flex-direction:column;gap:.35rem;}
+.form-group label{font-size:11px;color:var(--s7-muted);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid var(--s7-border);border-radius:7px;padding:7px 10px;color:var(--s7-text);font-family:inherit;font-size:13px;outline:none;transition:border .15s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--s7-accent);background:rgba(232,184,75,.04);}
+.form-group select option{background:#1a1a25;color:var(--s7-text);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--s7-surface);border:1px solid var(--s7-border);border-radius:14px;padding:1.5rem;width:500px;max-width:95vw;max-height:85vh;overflow-y:auto;}
+.modal-title{font-size:15px;font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;}
+
+.progress-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:2px;transition:width .3s;}
+
+.stock-row{display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(42,42,56,.5);}
+.stock-row:last-child{border-bottom:none;}
+.stock-name{flex:1;font-size:13px;}
+.stock-unit{font-size:11px;color:var(--s7-muted);font-family:'DM Mono',monospace;}
+.stock-qty{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;min-width:60px;text-align:right;}
+
+.activity-item{display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(42,42,56,.3);}
+.activity-item:last-child{border-bottom:none;}
+.activity-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.activity-content{flex:1;}
+.activity-title{font-size:12px;font-weight:500;}
+.activity-sub{font-size:11px;color:var(--s7-muted);font-family:'DM Mono',monospace;margin-top:2px;}
+.activity-time{font-size:10px;color:var(--s7-muted);font-family:'DM Mono',monospace;flex-shrink:0;}
+
+.notif-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--s7-card);border:1px solid var(--s7-border);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;font-size:13px;z-index:200;transform:translateY(120%);transition:transform .3s;max-width:300px;}
+.notif-toast.show{transform:none;}
+.notif-toast i{font-size:18px;}
+
+.chart-mini{display:flex;align-items:flex-end;gap:3px;height:40px;}
+.chart-bar-mini{flex:1;border-radius:2px 2px 0 0;min-width:6px;transition:height .3s;}
+
+.recon-status{display:flex;align-items:center;gap:.5rem;font-size:12px;}
+.recon-dot{width:6px;height:6px;border-radius:50%;}
+
+.separator{height:1px;background:var(--s7-border);margin:1rem 0;}
+#loading-screen{position:fixed;inset:0;background:var(--s7-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:1rem;}
+.loading-logo{font-family:'DM Mono',monospace;font-size:24px;color:var(--s7-accent);letter-spacing:.2em;}
+.loading-bar{width:200px;height:2px;background:rgba(255,255,255,.08);border-radius:1px;overflow:hidden;}
+.loading-fill{height:100%;background:var(--s7-accent);width:0;animation:loadBar 2s ease forwards;}
+@keyframes loadBar{to{width:100%}}
+.loading-text{font-size:11px;color:var(--s7-muted);font-family:'DM Mono',monospace;letter-spacing:.1em;}
+</style>
+
+<div id="loading-screen">
+  <div class="loading-logo">SECTOR<span style="color:var(--s7-muted)">_</span>SEVEN</div>
+  <div style="font-size:11px;color:var(--s7-muted);font-family:'DM Mono',monospace;letter-spacing:.15em;margin-top:-.25rem;">OPS MANAGEMENT SYSTEM v1.0</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+  <div class="loading-text" id="loading-text">Initializing database...</div>
+</div>
+
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="logo">SECTOR<span>_</span>SEVEN</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="goPage('dashboard')"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="nav-tab" onclick="goPage('transaksi')"><i class="ti ti-credit-card"></i>Transaksi</button>
+      <button class="nav-tab" onclick="goPage('rekonsiliasi')"><i class="ti ti-refresh"></i>Rekonsiliasi</button>
+      <button class="nav-tab" onclick="goPage('inventory')"><i class="ti ti-box"></i>Inventory</button>
+      <button class="nav-tab" onclick="goPage('waste')"><i class="ti ti-trash"></i>Waste</button>
+      <button class="nav-tab" onclick="goPage('laporan')"><i class="ti ti-chart-bar"></i>Laporan</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:11px;color:var(--s7-success);font-family:'DM Mono',monospace;">
+      <div class="status-dot"></div>LIVE
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="sidebar">
+      <div class="sb-section">Operasional</div>
+      <button class="sb-item active" id="sb-dashboard" onclick="goPage('dashboard')"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="sb-item" id="sb-transaksi" onclick="goPage('transaksi')"><i class="ti ti-credit-card"></i>Transaksi</button>
+      <button class="sb-item" id="sb-rekonsiliasi" onclick="goPage('rekonsiliasi')"><i class="ti ti-refresh"></i>Rekonsiliasi</button>
+      <div class="sb-section">Gudang</div>
+      <button class="sb-item" id="sb-inventory" onclick="goPage('inventory')"><i class="ti ti-box"></i>Inventory</button>
+      <button class="sb-item" id="sb-stok-masuk" onclick="goPage('stok-masuk')"><i class="ti ti-arrow-bar-to-down"></i>Stok Masuk</button>
+      <button class="sb-item" id="sb-waste" onclick="goPage('waste')"><i class="ti ti-trash"></i>Waste Tracking</button>
+      <div class="sb-section">Analitik</div>
+      <button class="sb-item" id="sb-laporan" onclick="goPage('laporan')"><i class="ti ti-chart-bar"></i>Laporan</button>
+      <button class="sb-item" id="sb-produk" onclick="goPage('produk')"><i class="ti ti-coffee"></i>Produk & Resep</button>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-title">Dashboard Operasional</div>
+        <div class="page-sub" id="dash-date">— memuat data...</div>
+        <div class="grid4" id="dash-metrics"></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Penjualan Hari Ini</span><span id="dash-today-total" style="font-family:'DM Mono',monospace;font-size:13px;color:var(--s7-accent);">Rp0</span></div>
+            <div id="dash-sales-list" style="font-size:12px;color:var(--s7-muted);text-align:center;padding:1rem 0;">Belum ada transaksi</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Stok Kritis</span><span id="dash-low-count" class="badge badge-danger">0 item</span></div>
+            <div id="dash-low-stock"></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Status Rekonsiliasi</span></div>
+            <div id="dash-recon-status"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Aktivitas Terbaru</span></div>
+            <div id="dash-activity"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSAKSI -->
+      <div class="page" id="page-transaksi">
+        <div class="page-title">Manajemen Transaksi</div>
+        <div class="page-sub">Pencatatan multi-payment: Cash · QRIS CIMB · Midtrans</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openModal('modal-transaksi')"><i class="ti ti-plus"></i>Tambah Transaksi</button>
+          <select id="filter-payment" onchange="renderTransaksi()" style="background:rgba(255,255,255,.04);border:1px solid var(--s7-border);border-radius:7px;padding:6px 12px;color:var(--s7-text);font-family:inherit;font-size:12px;outline:none;">
+            <option value="">Semua Metode</option>
+            <option value="Cash">Cash</option>
+            <option value="QRIS CIMB">QRIS CIMB</option>
+            <option value="Midtrans">Midtrans</option>
+          </select>
+          <select id="filter-status" onchange="renderTransaksi()" style="background:rgba(255,255,255,.04);border:1px solid var(--s7-border);border-radius:7px;padding:6px 12px;color:var(--s7-text);font-family:inherit;font-size:12px;outline:none;">
+            <option value="">Semua Status</option>
+            <option value="Berhasil">Berhasil</option>
+            <option value="Pending">Pending</option>
+            <option value="Gagal">Gagal</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Tanggal</th><th>Produk</th><th>Metode</th><th>Jumlah</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="transaksi-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REKONSILIASI -->
+      <div class="page" id="page-rekonsiliasi">
+        <div class="page-title">Rekonsiliasi Pembayaran</div>
+        <div class="page-sub">Verifikasi status & matching transaksi multi-channel</div>
+        <div class="grid3" id="recon-metrics"></div>
+        <div class="card" style="margin-bottom:1rem;">
+          <div class="card-header"><span class="card-title">Transaksi Belum Terkonfirmasi</span><button class="btn btn-ghost btn-sm" onclick="rekonsiliasiSemua()"><i class="ti ti-refresh"></i>Rekonsiliasi Semua</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Tanggal</th><th>Metode</th><th>Jumlah</th><th>Catatan</th><th>Aksi</th></tr></thead>
+              <tbody id="pending-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Log Rekonsiliasi</span></div>
+          <div id="recon-log"></div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="page" id="page-inventory">
+        <div class="page-title">Monitoring Inventory</div>
+        <div class="page-sub">Real-time stock monitoring dengan alert otomatis</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="openModal('modal-bahan')"><i class="ti ti-plus"></i>Tambah Bahan</button>
+          <button class="btn btn-ghost" onclick="openModal('modal-stok-keluar')"><i class="ti ti-minus"></i>Stok Keluar</button>
+        </div>
+        <div class="grid3" id="inv-metrics"></div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Daftar Bahan Baku</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama Bahan</th><th>Kategori</th><th>Stok</th><th>Min. Stok</th><th>Status</th><th>Progress</th><th>Aksi</th></tr></thead>
+              <tbody id="inventory-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOK MASUK -->
+      <div class="page" id="page-stok-masuk">
+        <div class="page-title">Pergerakan Stok</div>
+        <div class="page-sub">Log stok masuk & keluar untuk tracking inventory</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="openModal('modal-stok-masuk')"><i class="ti ti-arrow-bar-to-down"></i>Catat Stok Masuk</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Bahan</th><th>Tipe</th><th>Qty</th><th>Keterangan</th><th>Ref</th></tr></thead>
+              <tbody id="stok-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- WASTE -->
+      <div class="page" id="page-waste">
+        <div class="page-title">Waste Tracking</div>
+        <div class="page-sub">Monitoring waste bahan baku & identifikasi potensi kerugian</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="openModal('modal-waste')"><i class="ti ti-trash"></i>Catat Waste</button>
+        </div>
+        <div class="grid3" id="waste-metrics"></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Bahan</th><th>Qty Waste</th><th>Est. Nilai</th><th>Penyebab</th><th>Aksi</th></tr></thead>
+              <tbody id="waste-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAPORAN -->
+      <div class="page" id="page-laporan">
+        <div class="page-title">Laporan Operasional & Keuangan</div>
+        <div class="page-sub">Generate laporan otomatis berbasis data real</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1.25rem;align-items:center;">
+          <select id="lap-periode" style="background:rgba(255,255,255,.04);border:1px solid var(--s7-border);border-radius:7px;padding:6px 12px;color:var(--s7-text);font-family:inherit;font-size:12px;outline:none;">
+            <option value="hari">Hari Ini</option>
+            <option value="minggu">7 Hari Terakhir</option>
+            <option value="bulan" selected>Bulan Ini</option>
+          </select>
+          <button class="btn btn-primary" onclick="generateLaporan()"><i class="ti ti-file-analytics"></i>Generate Laporan</button>
+        </div>
+        <div id="laporan-content"></div>
+      </div>
+
+      <!-- PRODUK & RESEP -->
+      <div class="page" id="page-produk">
+        <div class="page-title">Produk & Resep</div>
+        <div class="page-sub">Manajemen produk & formula pengurangan stok otomatis</div>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+          <button class="btn btn-primary" onclick="openModal('modal-produk')"><i class="ti ti-plus"></i>Tambah Produk</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Produk</th><th>Harga</th><th>Resep (Bahan)</th><th>Kategori</th><th>Aksi</th></tr></thead>
+              <tbody id="produk-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- content -->
+  </div><!-- main -->
+</div><!-- app -->
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-transaksi">
+  <div class="modal">
+    <div class="modal-title">Tambah Transaksi<button onclick="closeModal('modal-transaksi')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Produk</label><select id="trx-produk"></select></div>
+      <div class="form-group"><label>Qty</label><input type="number" id="trx-qty" min="1" value="1"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Metode Pembayaran</label>
+        <select id="trx-metode">
+          <option>Cash</option><option>QRIS CIMB</option><option>Midtrans</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Status</label>
+        <select id="trx-status">
+          <option>Berhasil</option><option>Pending</option><option>Gagal</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:.75rem;"><label>Catatan</label><input type="text" id="trx-catatan" placeholder="Opsional"></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-transaksi')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahTransaksi()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-bahan">
+  <div class="modal">
+    <div class="modal-title">Tambah Bahan Baku<button onclick="closeModal('modal-bahan')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Nama Bahan</label><input type="text" id="bahan-nama" placeholder="e.g. Biji Kopi Arabica"></div>
+      <div class="form-group"><label>Kategori</label>
+        <select id="bahan-kategori">
+          <option>Bahan Kopi</option><option>Bahan Minuman</option><option>Makanan</option><option>Kemasan</option><option>Lainnya</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Stok Awal</label><input type="number" id="bahan-stok" min="0" value="100"></div>
+      <div class="form-group"><label>Satuan</label><input type="text" id="bahan-satuan" placeholder="gram / ml / pcs / liter"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Stok Minimum (Low Stock)</label><input type="number" id="bahan-min" min="0" value="20"></div>
+      <div class="form-group"><label>Harga per Satuan (Rp)</label><input type="number" id="bahan-harga" min="0" value="0"></div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-bahan')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahBahan()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-stok-keluar">
+  <div class="modal">
+    <div class="modal-title">Catat Stok Keluar<button onclick="closeModal('modal-stok-keluar')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Bahan</label><select id="keluar-bahan"></select></div>
+      <div class="form-group"><label>Jumlah</label><input type="number" id="keluar-qty" min="1" value="1"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:.75rem;"><label>Keterangan</label><input type="text" id="keluar-ket" placeholder="Penyebab keluar stok"></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-stok-keluar')">Batal</button>
+      <button class="btn btn-primary" onclick="catatStokKeluar()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-stok-masuk">
+  <div class="modal">
+    <div class="modal-title">Catat Stok Masuk<button onclick="closeModal('modal-stok-masuk')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Bahan</label><select id="masuk-bahan"></select></div>
+      <div class="form-group"><label>Jumlah</label><input type="number" id="masuk-qty" min="1" value="1"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Supplier / Keterangan</label><input type="text" id="masuk-ket" placeholder="Nama supplier atau keterangan"></div>
+      <div class="form-group"><label>No. Referensi</label><input type="text" id="masuk-ref" placeholder="No. PO / Invoice"></div>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-stok-masuk')">Batal</button>
+      <button class="btn btn-primary" onclick="catatStokMasuk()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-waste">
+  <div class="modal">
+    <div class="modal-title">Catat Waste<button onclick="closeModal('modal-waste')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Bahan</label><select id="waste-bahan"></select></div>
+      <div class="form-group"><label>Qty Waste</label><input type="number" id="waste-qty" min="0.1" step="0.1" value="1"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:.75rem;"><label>Penyebab</label>
+      <select id="waste-penyebab">
+        <option>Kadaluarsa</option><option>Rusak / Tumpah</option><option>Sisa Produksi</option><option>Quality Control</option><option>Lainnya</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin-bottom:.75rem;"><label>Keterangan</label><input type="text" id="waste-ket" placeholder="Detail tambahan"></div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-waste')">Batal</button>
+      <button class="btn btn-primary" onclick="catatWaste()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-produk">
+  <div class="modal">
+    <div class="modal-title">Tambah Produk<button onclick="closeModal('modal-produk')" style="background:none;border:none;color:var(--s7-muted);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Nama Produk</label><input type="text" id="prod-nama" placeholder="e.g. Espresso Single"></div>
+      <div class="form-group"><label>Harga (Rp)</label><input type="number" id="prod-harga" min="0" value="25000"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Kategori</label>
+        <select id="prod-kategori"><option>Kopi</option><option>Non-Kopi</option><option>Makanan</option><option>Merchandise</option></select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:.75rem;"><label>Bahan yang Digunakan (format: NamaBahan:qty,NamaBahan:qty)</label>
+      <input type="text" id="prod-resep" placeholder="e.g. Biji Kopi:18,Susu:150">
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-produk')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahProduk()"><i class="ti ti-check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif-toast" id="notif-toast">
+  <i class="ti ti-check" id="notif-icon"></i>
+  <span id="notif-msg"></span>
+</div>
+
+<script>
+let DB;
+const DB_NAME='SectorSevenDB';
+const DB_VER=1;
+const STORES=['transaksi','inventory','stok_log','waste','produk','recon_log','aktivitas'];
+
+function initDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(DB_NAME,DB_VER);
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      STORES.forEach(s=>{if(!db.objectStoreNames.contains(s)){db.createObjectStore(s,{keyPath:'id',autoIncrement:true});}});
+    };
+    req.onsuccess=e=>{DB=e.target.result;resolve(DB);};
+    req.onerror=e=>reject(e);
+  });
+}
+
+function dbAdd(store,data){return new Promise((res,rej)=>{const tx=DB.transaction(store,'readwrite');const req=tx.objectStore(store).add({...data,createdAt:new Date().toISOString()});req.onsuccess=e=>res(e.target.result);req.onerror=e=>rej(e);});}
+function dbGetAll(store){return new Promise((res,rej)=>{const tx=DB.transaction(store,'readonly');const req=tx.objectStore(store).getAll();req.onsuccess=e=>res(e.target.result);req.onerror=e=>rej(e);});}
+function dbUpdate(store,data){return new Promise((res,rej)=>{const tx=DB.transaction(store,'readwrite');const req=tx.objectStore(store).put(data);req.onsuccess=e=>res(e.target.result);req.onerror=e=>rej(e);});}
+function dbDelete(store,id){return new Promise((res,rej)=>{const tx=DB.transaction(store,'readwrite');const req=tx.objectStore(store).delete(id);req.onsuccess=e=>res();req.onerror=e=>rej(e);});}
+
+function rupiah(n){return'Rp'+Math.round(n).toLocaleString('id-ID');}
+function fmtDate(iso){const d=new Date(iso);return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function fmtDateShort(iso){const d=new Date(iso);return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'});}
+function today(){return new Date().toISOString().split('T')[0];}
+function uid(){return 'S7-'+Date.now().toString(36).toUpperCase();}
+
+function toast(msg,type='success'){
+  const t=document.getElementById('notif-toast');
+  const i=document.getElementById('notif-icon');
+  const m=document.getElementById('notif-msg');
+  m.textContent=msg;
+  i.className='ti '+(type==='success'?'ti-check':type==='warn'?'ti-alert-triangle':'ti-x');
+  i.style.color=type==='success'?'var(--s7-success)':type==='warn'?'var(--s7-warn)':'var(--s7-danger)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(t=>t.classList.remove('active'));
+  const p=document.getElementById('page-'+name);
+  if(p)p.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{if(t.textContent.toLowerCase().includes(name.split('-')[0]))t.classList.add('active');});
+  const sb=document.getElementById('sb-'+name);
+  if(sb)sb.classList.add('active');
+  loadPage(name);
+}
+
+async function loadPage(name){
+  if(name==='dashboard')await renderDashboard();
+  else if(name==='transaksi')await renderTransaksi();
+  else if(name==='rekonsiliasi')await renderRekonsiliasi();
+  else if(name==='inventory')await renderInventory();
+  else if(name==='stok-masuk')await renderStokLog();
+  else if(name==='waste')await renderWaste();
+  else if(name==='laporan')await generateLaporan();
+  else if(name==='produk')await renderProduk();
+}
+
+async function seedData(){
+  const produk=await dbGetAll('produk');
+  if(produk.length>0)return;
+
+  const bahanList=[
+    {nama:'Biji Kopi Arabica',kategori:'Bahan Kopi',stok:2500,min:500,satuan:'gram',harga:150},
+    {nama:'Biji Kopi Robusta',kategori:'Bahan Kopi',stok:1800,min:400,satuan:'gram',harga:100},
+    {nama:'Susu Full Cream',kategori:'Bahan Minuman',stok:8000,min:2000,satuan:'ml',harga:15},
+    {nama:'Gula Pasir',kategori:'Bahan Minuman',stok:3000,min:500,satuan:'gram',harga:12},
+    {nama:'Sirup Vanilla',kategori:'Bahan Minuman',stok:500,min:100,satuan:'ml',harga:80},
+    {nama:'Coklat Bubuk',kategori:'Bahan Minuman',stok:800,min:150,satuan:'gram',harga:90},
+    {nama:'Cup Medium',kategori:'Kemasan',stok:300,min:100,satuan:'pcs',harga:800},
+    {nama:'Cup Large',kategori:'Kemasan',stok:150,min:50,satuan:'pcs',harga:1000},
+    {nama:'Sedotan',kategori:'Kemasan',stok:450,min:100,satuan:'pcs',harga:200},
+    {nama:'Creamer Bubuk',kategori:'Bahan Minuman',stok:1200,min:300,satuan:'gram',harga:70},
+  ];
+  for(const b of bahanList)await dbAdd('inventory',b);
+
+  const produkList=[
+    {nama:'Espresso Single',harga:18000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Arabica',qty:18}]},
+    {nama:'Americano',harga:22000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Arabica',qty:18},{bahan:'Gula Pasir',qty:5}]},
+    {nama:'Cappuccino',harga:28000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Arabica',qty:18},{bahan:'Susu Full Cream',qty:150}]},
+    {nama:'Caffe Latte',harga:30000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Arabica',qty:18},{bahan:'Susu Full Cream',qty:200}]},
+    {nama:'Vanilla Latte',harga:35000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Arabica',qty:18},{bahan:'Susu Full Cream',qty:200},{bahan:'Sirup Vanilla',qty:20}]},
+    {nama:'Chocolate Frappe',harga:38000,kategori:'Non-Kopi',resep:[{bahan:'Coklat Bubuk',qty:30},{bahan:'Susu Full Cream',qty:200},{bahan:'Gula Pasir',qty:15}]},
+    {nama:'Matcha Latte',harga:33000,kategori:'Non-Kopi',resep:[{bahan:'Susu Full Cream',qty:200},{bahan:'Gula Pasir',qty:10}]},
+    {nama:'Robusta Blend',harga:20000,kategori:'Kopi',resep:[{bahan:'Biji Kopi Robusta',qty:20},{bahan:'Gula Pasir',qty:5}]},
+  ];
+  for(const p of produkList)await dbAdd('produk',p);
+
+  const metodes=['Cash','QRIS CIMB','Midtrans'];
+  const statuses=['Berhasil','Berhasil','Berhasil','Berhasil','Pending','Gagal'];
+  const d=new Date();
+  for(let i=0;i<25;i++){
+    const prod=produkList[Math.floor(Math.random()*produkList.length)];
+    const qty=Math.floor(Math.random()*3)+1;
+    const metode=metodes[Math.floor(Math.random()*metodes.length)];
+    const status=statuses[Math.floor(Math.random()*statuses.length)];
+    const daysAgo=Math.floor(Math.random()*14);
+    const dt=new Date(d);dt.setDate(dt.getDate()-daysAgo);
+    await dbAdd('transaksi',{refId:uid(),produk:prod.nama,qty,metode,status,total:prod.harga*qty,catatan:'',createdAt:dt.toISOString()});
+  }
+
+  const wasteItems=[
+    {bahan:'Susu Full Cream',qty:200,satuan:'ml',penyebab:'Kadaluarsa',ket:'Sisa kemarin',nilaiEst:3000},
+    {bahan:'Biji Kopi Arabica',qty:25,satuan:'gram',penyebab:'Quality Control',ket:'Biji rusak',nilaiEst:3750},
+    {bahan:'Sirup Vanilla',qty:10,satuan:'ml',penyebab:'Rusak / Tumpah',ket:'Botol terjatuh',nilaiEst:800},
+  ];
+  for(const w of wasteItems)await dbAdd('waste',w);
+
+  await dbAdd('recon_log',{tanggal:new Date().toISOString(),metode:'QRIS CIMB',total:5,matched:4,unmatched:1,keterangan:'Auto-rekonsiliasi harian'});
+  await dbAdd('aktivitas',{tipe:'info',judul:'Sistem diinisialisasi',detail:'Database Sector Seven berhasil dibuat',icon:'ti-database'});
+  await dbAdd('aktivitas',{tipe:'warn',judul:'Low stock terdeteksi',detail:'3 bahan mendekati batas minimum',icon:'ti-alert-triangle'});
+}
+
+async function renderDashboard(){
+  const now=new Date();
+  document.getElementById('dash-date').textContent=`— ${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}`;
+
+  const trxAll=await dbGetAll('transaksi');
+  const inv=await dbGetAll('inventory');
+  const wasteAll=await dbGetAll('waste');
+  const todayStr=today();
+  const trxToday=trxAll.filter(t=>t.createdAt.startsWith(todayStr));
+  const trxBerhasil=trxAll.filter(t=>t.status==='Berhasil');
+  const trxPending=trxAll.filter(t=>t.status==='Pending');
+  const totalRev=trxBerhasil.reduce((s,t)=>s+t.total,0);
+  const todayRev=trxToday.filter(t=>t.status==='Berhasil').reduce((s,t)=>s+t.total,0);
+  const lowStock=inv.filter(i=>i.stok<=i.min);
+  const totalWasteVal=wasteAll.reduce((s,w)=>s+(w.nilaiEst||0),0);
+
+  document.getElementById('dash-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Revenue Total</div><div class="metric-val accent">${rupiah(totalRev)}</div><div class="metric-sub">Semua transaksi berhasil</div></div>
+    <div class="metric-card"><div class="metric-label">Penjualan Hari Ini</div><div class="metric-val success">${rupiah(todayRev)}</div><div class="metric-sub">${trxToday.length} transaksi</div></div>
+    <div class="metric-card"><div class="metric-label">Pending Payment</div><div class="metric-val ${trxPending.length>0?'danger':'success'}">${trxPending.length}</div><div class="metric-sub">Perlu rekonsiliasi</div></div>
+    <div class="metric-card"><div class="metric-label">Est. Total Waste</div><div class="metric-val danger">${rupiah(totalWasteVal)}</div><div class="metric-sub">${wasteAll.length} kejadian</div></div>
+  `;
+
+  const byMetode={Cash:0,'QRIS CIMB':0,Midtrans:0};
+  trxToday.filter(t=>t.status==='Berhasil').forEach(t=>{byMetode[t.metode]=(byMetode[t.metode]||0)+t.total;});
+  const salesHtml=Object.entries(byMetode).map(([m,v])=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(42,42,56,.4);">
+      <span style="font-size:12px;">${m}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s7-accent);">${rupiah(v)}</span>
+    </div>`).join('');
+  document.getElementById('dash-sales-list').innerHTML=salesHtml||'<div style="color:var(--s7-muted);text-align:center;padding:1rem;font-size:12px;">Belum ada transaksi hari ini</div>';
+  document.getElementById('dash-today-total').textContent=rupiah(todayRev);
+
+  document.getElementById('dash-low-count').textContent=lowStock.length+' item';
+  const lowHtml=lowStock.slice(0,5).map(i=>`
+    <div class="stock-row">
+      <div style="flex:1;"><div class="stock-name">${i.nama}</div><div style="font-size:10px;color:var(--s7-danger);font-family:'DM Mono',monospace;">⚠ ${i.stok} ${i.satuan} tersisa</div></div>
+      <div class="progress-bar" style="width:80px;"><div class="progress-fill" style="width:${Math.min(100,Math.round((i.stok/i.min)*100))}%;background:var(--s7-danger);"></div></div>
+    </div>`).join('');
+  document.getElementById('dash-low-stock').innerHTML=lowHtml||'<div style="color:var(--s7-muted);font-size:12px;text-align:center;padding:1rem;">Semua stok aman ✓</div>';
+
+  const metodes=['Cash','QRIS CIMB','Midtrans'];
+  const reconHtml=metodes.map(m=>{
+    const mTrx=trxAll.filter(t=>t.metode===m);
+    const ok=mTrx.filter(t=>t.status==='Berhasil').length;
+    const pct=mTrx.length?Math.round((ok/mTrx.length)*100):0;
+    const col=pct===100?'var(--s7-success)':pct>70?'var(--s7-warn)':'var(--s7-danger)';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:.4rem 0;">
+      <span style="font-size:12px;">${m}</span>
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <div class="progress-bar" style="width:70px;"><div class="progress-fill" style="width:${pct}%;background:${col};"></div></div>
+        <span style="font-size:11px;font-family:'DM Mono',monospace;color:${col};">${pct}%</span>
+      </div>
+    </div>`}).join('');
+  document.getElementById('dash-recon-status').innerHTML=reconHtml;
+
+  const akt=await dbGetAll('aktivitas');
+  const aktHtml=akt.slice(-5).reverse().map(a=>`
+    <div class="activity-item">
+      <div class="activity-icon" style="background:rgba(232,184,75,.1);color:var(--s7-accent);"><i class="ti ${a.icon||'ti-bell'}"></i></div>
+      <div class="activity-content"><div class="activity-title">${a.judul}</div><div class="activity-sub">${a.detail}</div></div>
+      <div class="activity-time">${fmtDateShort(a.createdAt)}</div>
+    </div>`).join('');
+  document.getElementById('dash-activity').innerHTML=aktHtml||'<div style="color:var(--s7-muted);font-size:12px;">Belum ada aktivitas</div>';
+}
+
+async function renderTransaksi(){
+  await populateProdukSelect('trx-produk');
+  const all=await dbGetAll('transaksi');
+  const fPay=document.getElementById('filter-payment').value;
+  const fStat=document.getElementById('filter-status').value;
+  const filtered=all.filter(t=>(!fPay||t.metode===fPay)&&(!fStat||t.status===fStat));
+  filtered.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  const statusBadge=s=>s==='Berhasil'?'badge-success':s==='Pending'?'badge-warn':'badge-danger';
+  const metBadge=m=>m==='Cash'?'badge-info':m==='QRIS CIMB'?'badge-purple':'badge-success';
+  document.getElementById('transaksi-body').innerHTML=filtered.map(t=>`
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--s7-muted);">${t.refId||('TRX-'+t.id)}</td>
+      <td style="font-size:11px;">${fmtDate(t.createdAt)}</td>
+      <td>${t.produk} <span style="color:var(--s7-muted);font-size:11px;">x${t.qty}</span></td>
+      <td><span class="badge ${metBadge(t.metode)}">${t.metode}</span></td>
+      <td style="font-family:'DM Mono',monospace;">${rupiah(t.total)}</td>
+      <td><span class="badge ${statusBadge(t.status)}">${t.status}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="hapusTrx(${t.id})"><i class="ti ti-trash"></i></button></td>
+    </tr>`).join('')||`<tr><td colspan="7" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Tidak ada transaksi</td></tr>`;
+}
+
+async function tambahTransaksi(){
+  const prodNama=document.getElementById('trx-produk').value;
+  const qty=parseInt(document.getElementById('trx-qty').value)||1;
+  const metode=document.getElementById('trx-metode').value;
+  const status=document.getElementById('trx-status').value;
+  const catatan=document.getElementById('trx-catatan').value;
+  const produk=await dbGetAll('produk');
+  const p=produk.find(x=>x.nama===prodNama);
+  if(!p){toast('Produk tidak ditemukan','error');return;}
+  const total=p.harga*qty;
+  await dbAdd('transaksi',{refId:uid(),produk:prodNama,qty,metode,status,total,catatan});
+  if(status==='Berhasil'&&p.resep){
+    const inv=await dbGetAll('inventory');
+    for(const r of p.resep){
+      const bahan=inv.find(b=>b.nama===r.bahan);
+      if(bahan){
+        const used=r.qty*qty;
+        bahan.stok=Math.max(0,bahan.stok-used);
+        await dbUpdate('inventory',bahan);
+        await dbAdd('stok_log',{bahan:bahan.nama,tipe:'Keluar',qty:used,satuan:bahan.satuan,ket:`Penjualan: ${prodNama} x${qty}`,ref:'AUTO'});
+        if(bahan.stok<=bahan.min){
+          await dbAdd('aktivitas',{tipe:'warn',judul:'Low Stock!',detail:`${bahan.nama}: ${bahan.stok} ${bahan.satuan} tersisa`,icon:'ti-alert-triangle'});
+          toast(`⚠ Low Stock: ${bahan.nama}`,'warn');
+        }
+      }
+    }
+  }
+  await dbAdd('aktivitas',{tipe:'success',judul:`Transaksi ${status}`,detail:`${prodNama} x${qty} — ${rupiah(total)} via ${metode}`,icon:'ti-credit-card'});
+  closeModal('modal-transaksi');
+  toast('Transaksi berhasil disimpan');
+  await renderTransaksi();
+}
+
+async function hapusTrx(id){
+  await dbDelete('transaksi',id);
+  toast('Transaksi dihapus');
+  await renderTransaksi();
+}
+
+async function renderRekonsiliasi(){
+  const all=await dbGetAll('transaksi');
+  const pending=all.filter(t=>t.status==='Pending');
+  const gagal=all.filter(t=>t.status==='Gagal');
+  const berhasil=all.filter(t=>t.status==='Berhasil');
+  document.getElementById('recon-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Berhasil</div><div class="metric-val success">${berhasil.length}</div><div class="metric-sub">${rupiah(berhasil.reduce((s,t)=>s+t.total,0))}</div></div>
+    <div class="metric-card"><div class="metric-label">Pending / Belum Konfirmasi</div><div class="metric-val warn">${pending.length}</div><div class="metric-sub">Perlu verifikasi manual</div></div>
+    <div class="metric-card"><div class="metric-label">Gagal / Ditolak</div><div class="metric-val danger">${gagal.length}</div><div class="metric-sub">${rupiah(gagal.reduce((s,t)=>s+t.total,0))}</div></div>
+  `;
+  const metBadge=m=>m==='Cash'?'badge-info':m==='QRIS CIMB'?'badge-purple':'badge-success';
+  document.getElementById('pending-body').innerHTML=[...pending,...gagal].map(t=>`
+    <tr>
+      <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--s7-muted);">${t.refId||('TRX-'+t.id)}</td>
+      <td style="font-size:11px;">${fmtDate(t.createdAt)}</td>
+      <td><span class="badge ${metBadge(t.metode)}">${t.metode}</span></td>
+      <td style="font-family:'DM Mono',monospace;">${rupiah(t.total)}</td>
+      <td style="font-size:11px;color:var(--s7-muted);">${t.catatan||'—'}</td>
+      <td style="display:flex;gap:4px;">
+        <button class="btn btn-ghost btn-sm" onclick="konfirmasiTrx(${t.id},'Berhasil')"><i class="ti ti-check" style="color:var(--s7-success);"></i></button>
+        <button class="btn btn-ghost btn-sm" onclick="konfirmasiTrx(${t.id},'Gagal')"><i class="ti ti-x" style="color:var(--s7-danger);"></i></button>
+      </td>
+    </tr>`).join('')||`<tr><td colspan="6" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Semua transaksi telah dikonfirmasi ✓</td></tr>`;
+
+  const logs=await dbGetAll('recon_log');
+  logs.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  document.getElementById('recon-log').innerHTML=logs.slice(0,5).map(l=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(42,42,56,.4);">
+      <div><div style="font-size:12px;">${l.keterangan}</div><div style="font-size:10px;color:var(--s7-muted);font-family:'DM Mono',monospace;">${fmtDate(l.createdAt)} · ${l.metode}</div></div>
+      <div style="text-align:right;font-size:11px;font-family:'DM Mono',monospace;"><span style="color:var(--s7-success);">${l.matched} match</span> / <span style="color:var(--s7-danger);">${l.unmatched} gagal</span></div>
+    </div>`).join('')||'<div style="color:var(--s7-muted);font-size:12px;padding:.5rem 0;">Belum ada log rekonsiliasi</div>';
+}
+
+async function konfirmasiTrx(id,status){
+  const all=await dbGetAll('transaksi');
+  const t=all.find(x=>x.id===id);
+  if(!t)return;
+  const old=t.status;
+  t.status=status;
+  await dbUpdate('transaksi',t);
+  if(status==='Berhasil'&&old!=='Berhasil'&&t.produk){
+    const produk=await dbGetAll('produk');
+    const p=produk.find(x=>x.nama===t.produk);
+    if(p&&p.resep){
+      const inv=await dbGetAll('inventory');
+      for(const r of p.resep){
+        const bahan=inv.find(b=>b.nama===r.bahan);
+        if(bahan){
+          const used=r.qty*(t.qty||1);
+          bahan.stok=Math.max(0,bahan.stok-used);
+          await dbUpdate('inventory',bahan);
+          await dbAdd('stok_log',{bahan:bahan.nama,tipe:'Keluar',qty:used,satuan:bahan.satuan,ket:`Rekonsiliasi: ${t.produk}`,ref:t.refId});
+        }
+      }
+    }
+  }
+  await dbAdd('recon_log',{tanggal:new Date().toISOString(),metode:t.metode,total:1,matched:status==='Berhasil'?1:0,unmatched:status==='Berhasil'?0:1,keterangan:`Manual konfirmasi: ${t.refId||'TRX-'+id}`});
+  await dbAdd('aktivitas',{tipe:status==='Berhasil'?'success':'warn',judul:`Rekonsiliasi ${status}`,detail:`${t.refId||'TRX-'+id} — ${rupiah(t.total)} via ${t.metode}`,icon:'ti-refresh'});
+  toast(`Transaksi dikonfirmasi: ${status}`);
+  await renderRekonsiliasi();
+}
+
+async function rekonsiliasiSemua(){
+  const all=await dbGetAll('transaksi');
+  const pending=all.filter(t=>t.status==='Pending');
+  for(const t of pending){
+    t.status='Berhasil';
+    await dbUpdate('transaksi',t);
+  }
+  await dbAdd('recon_log',{tanggal:new Date().toISOString(),metode:'All',total:pending.length,matched:pending.length,unmatched:0,keterangan:'Bulk rekonsiliasi otomatis'});
+  toast(`${pending.length} transaksi direkonsiliasi`);
+  await renderRekonsiliasi();
+}
+
+async function renderInventory(){
+  await populateBahanSelect('keluar-bahan');
+  const inv=await dbGetAll('inventory');
+  const lowCount=inv.filter(i=>i.stok<=i.min).length;
+  const totalVal=inv.reduce((s,i)=>s+(i.stok*(i.harga||0)),0);
+  document.getElementById('inv-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Total Bahan</div><div class="metric-val blue">${inv.length}</div><div class="metric-sub">Item terdaftar</div></div>
+    <div class="metric-card"><div class="metric-label">Low Stock Alert</div><div class="metric-val ${lowCount>0?'danger':'success'}">${lowCount}</div><div class="metric-sub">Bahan di bawah minimum</div></div>
+    <div class="metric-card"><div class="metric-label">Nilai Inventory</div><div class="metric-val accent">${rupiah(totalVal)}</div><div class="metric-sub">Estimasi total nilai</div></div>
+  `;
+  document.getElementById('inventory-body').innerHTML=inv.map(i=>{
+    const pct=Math.min(100,Math.round((i.stok/Math.max(i.stok,i.min*3))*100));
+    const isLow=i.stok<=i.min;
+    const barColor=isLow?'var(--s7-danger)':i.stok<=i.min*1.5?'var(--s7-warn)':'var(--s7-success)';
+    const badge=isLow?'<span class="badge badge-danger">⚠ LOW</span>':'<span class="badge badge-success">Aman</span>';
+    return`<tr>
+      <td style="font-weight:500;">${i.nama}</td>
+      <td><span class="badge badge-info" style="font-size:10px;">${i.kategori}</span></td>
+      <td style="font-family:'DM Mono',monospace;color:${barColor};font-weight:500;">${i.stok} ${i.satuan}</td>
+      <td style="font-family:'DM Mono',monospace;color:var(--s7-muted);">${i.min} ${i.satuan}</td>
+      <td>${badge}</td>
+      <td style="min-width:100px;"><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${barColor};"></div></div></td>
+      <td style="display:flex;gap:4px;">
+        <button class="btn btn-ghost btn-sm" onclick="editStokModal(${i.id})"><i class="ti ti-edit"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="hapusBahan(${i.id})"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;}).join('')||`<tr><td colspan="7" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Belum ada bahan baku</td></tr>`;
+}
+
+async function tambahBahan(){
+  const nama=document.getElementById('bahan-nama').value.trim();
+  if(!nama){toast('Nama bahan wajib diisi','error');return;}
+  const data={nama,kategori:document.getElementById('bahan-kategori').value,stok:parseFloat(document.getElementById('bahan-stok').value)||0,min:parseFloat(document.getElementById('bahan-min').value)||0,satuan:document.getElementById('bahan-satuan').value||'pcs',harga:parseFloat(document.getElementById('bahan-harga').value)||0};
+  await dbAdd('inventory',data);
+  await dbAdd('stok_log',{bahan:nama,tipe:'Masuk',qty:data.stok,satuan:data.satuan,ket:'Stok awal',ref:'INIT'});
+  await dbAdd('aktivitas',{tipe:'info',judul:'Bahan baru ditambahkan',detail:`${nama} — Stok awal: ${data.stok} ${data.satuan}`,icon:'ti-box'});
+  closeModal('modal-bahan');
+  toast(`Bahan "${nama}" berhasil ditambahkan`);
+  await renderInventory();
+}
+
+async function hapusBahan(id){
+  await dbDelete('inventory',id);
+  toast('Bahan dihapus');
+  await renderInventory();
+}
+
+async function editStokModal(id){
+  const inv=await dbGetAll('inventory');
+  const b=inv.find(x=>x.id===id);
+  if(!b)return;
+  const qty=prompt(`Update stok untuk "${b.nama}" (saat ini: ${b.stok} ${b.satuan})\nMasukkan nilai baru:`);
+  if(qty===null)return;
+  const n=parseFloat(qty);
+  if(isNaN(n)){toast('Nilai tidak valid','error');return;}
+  b.stok=n;
+  await dbUpdate('inventory',b);
+  await dbAdd('stok_log',{bahan:b.nama,tipe:'Masuk',qty:n,satuan:b.satuan,ket:'Update manual stok',ref:'MANUAL'});
+  toast(`Stok ${b.nama} diupdate: ${n} ${b.satuan}`);
+  await renderInventory();
+}
+
+async function catatStokKeluar(){
+  const bahanId=document.getElementById('keluar-bahan').value;
+  const qty=parseFloat(document.getElementById('keluar-qty').value)||0;
+  const ket=document.getElementById('keluar-ket').value;
+  const inv=await dbGetAll('inventory');
+  const b=inv.find(x=>x.id==bahanId);
+  if(!b){toast('Bahan tidak ditemukan','error');return;}
+  b.stok=Math.max(0,b.stok-qty);
+  await dbUpdate('inventory',b);
+  await dbAdd('stok_log',{bahan:b.nama,tipe:'Keluar',qty,satuan:b.satuan,ket,ref:'MANUAL'});
+  if(b.stok<=b.min){
+    await dbAdd('aktivitas',{tipe:'warn',judul:'Low Stock!',detail:`${b.nama}: ${b.stok} ${b.satuan} tersisa`,icon:'ti-alert-triangle'});
+    toast(`⚠ Low Stock: ${b.nama}`,'warn');
+  }
+  closeModal('modal-stok-keluar');
+  toast('Stok keluar dicatat');
+  await renderInventory();
+}
+
+async function renderStokLog(){
+  await populateBahanSelect('masuk-bahan');
+  const logs=await dbGetAll('stok_log');
+  logs.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  document.getElementById('stok-log-body').innerHTML=logs.map(l=>`
+    <tr>
+      <td style="font-size:11px;">${fmtDate(l.createdAt)}</td>
+      <td style="font-weight:500;">${l.bahan}</td>
+      <td><span class="badge ${l.tipe==='Masuk'?'badge-success':'badge-danger'}">${l.tipe==='Masuk'?'↑ Masuk':'↓ Keluar'}</span></td>
+      <td style="font-family:'DM Mono',monospace;">${l.qty} ${l.satuan||''}</td>
+      <td style="font-size:11px;color:var(--s7-muted);">${l.ket||'—'}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--s7-muted);">${l.ref||'—'}</td>
+    </tr>`).join('')||`<tr><td colspan="6" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Belum ada log stok</td></tr>`;
+}
+
+async function catatStokMasuk(){
+  const bahanId=document.getElementById('masuk-bahan').value;
+  const qty=parseFloat(document.getElementById('masuk-qty').value)||0;
+  const ket=document.getElementById('masuk-ket').value;
+  const ref=document.getElementById('masuk-ref').value||('PO-'+Date.now().toString(36).toUpperCase());
+  const inv=await dbGetAll('inventory');
+  const b=inv.find(x=>x.id==bahanId);
+  if(!b){toast('Bahan tidak ditemukan','error');return;}
+  b.stok+=qty;
+  await dbUpdate('inventory',b);
+  await dbAdd('stok_log',{bahan:b.nama,tipe:'Masuk',qty,satuan:b.satuan,ket,ref});
+  await dbAdd('aktivitas',{tipe:'info',judul:'Stok masuk',detail:`${b.nama}: +${qty} ${b.satuan} (${ket})`,icon:'ti-arrow-bar-to-down'});
+  closeModal('modal-stok-masuk');
+  toast(`Stok masuk dicatat: +${qty} ${b.satuan}`);
+  await renderStokLog();
+}
+
+async function renderWaste(){
+  await populateBahanSelect('waste-bahan');
+  const waste=await dbGetAll('waste');
+  waste.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  const totalQty=waste.reduce((s,w)=>s+w.qty,0);
+  const totalVal=waste.reduce((s,w)=>s+(w.nilaiEst||0),0);
+  const byPenyebab={};
+  waste.forEach(w=>{byPenyebab[w.penyebab]=(byPenyebab[w.penyebab]||0)+1;});
+  const topPenyebab=Object.entries(byPenyebab).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('waste-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Total Kejadian</div><div class="metric-val danger">${waste.length}</div><div class="metric-sub">Kejadian waste tercatat</div></div>
+    <div class="metric-card"><div class="metric-label">Est. Kerugian</div><div class="metric-val danger">${rupiah(totalVal)}</div><div class="metric-sub">Nilai waste bahan</div></div>
+    <div class="metric-card"><div class="metric-label">Penyebab Terbanyak</div><div class="metric-val" style="font-size:14px;color:var(--s7-warn);">${topPenyebab?topPenyebab[0]:'—'}</div><div class="metric-sub">${topPenyebab?topPenyebab[1]+' kejadian':'Belum ada data'}</div></div>
+  `;
+  document.getElementById('waste-body').innerHTML=waste.map(w=>`
+    <tr>
+      <td style="font-size:11px;">${fmtDate(w.createdAt)}</td>
+      <td style="font-weight:500;">${w.bahan}</td>
+      <td style="font-family:'DM Mono',monospace;color:var(--s7-danger);">${w.qty} ${w.satuan||''}</td>
+      <td style="font-family:'DM Mono',monospace;">${rupiah(w.nilaiEst||0)}</td>
+      <td><span class="badge badge-warn">${w.penyebab}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="hapusWaste(${w.id})"><i class="ti ti-trash"></i></button></td>
+    </tr>`).join('')||`<tr><td colspan="6" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Belum ada catatan waste</td></tr>`;
+}
+
+async function catatWaste(){
+  const bahanId=document.getElementById('waste-bahan').value;
+  const qty=parseFloat(document.getElementById('waste-qty').value)||0;
+  const penyebab=document.getElementById('waste-penyebab').value;
+  const ket=document.getElementById('waste-ket').value;
+  const inv=await dbGetAll('inventory');
+  const b=inv.find(x=>x.id==bahanId);
+  if(!b){toast('Bahan tidak ditemukan','error');return;}
+  const nilaiEst=qty*(b.harga||0);
+  b.stok=Math.max(0,b.stok-qty);
+  await dbUpdate('inventory',b);
+  await dbAdd('waste',{bahan:b.nama,qty,satuan:b.satuan,penyebab,ket,nilaiEst});
+  await dbAdd('stok_log',{bahan:b.nama,tipe:'Keluar',qty,satuan:b.satuan,ket:`Waste: ${penyebab}`,ref:'WASTE'});
+  await dbAdd('aktivitas',{tipe:'warn',judul:'Waste dicatat',detail:`${b.nama}: ${qty} ${b.satuan} — ${penyebab}`,icon:'ti-trash'});
+  closeModal('modal-waste');
+  toast('Waste berhasil dicatat');
+  await renderWaste();
+}
+
+async function hapusWaste(id){
+  await dbDelete('waste',id);
+  toast('Record waste dihapus');
+  await renderWaste();
+}
+
+async function renderProduk(){
+  const produk=await dbGetAll('produk');
+  document.getElementById('produk-body').innerHTML=produk.map(p=>`
+    <tr>
+      <td style="font-weight:500;">${p.nama}</td>
+      <td style="font-family:'DM Mono',monospace;color:var(--s7-accent);">${rupiah(p.harga)}</td>
+      <td style="font-size:11px;color:var(--s7-muted);">${p.resep?p.resep.map(r=>`${r.bahan} (${r.qty})`).join(', '):'—'}</td>
+      <td><span class="badge badge-info">${p.kategori}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="hapusProduk(${p.id})"><i class="ti ti-trash"></i></button></td>
+    </tr>`).join('')||`<tr><td colspan="5" style="text-align:center;color:var(--s7-muted);padding:2rem;font-size:12px;">Belum ada produk</td></tr>`;
+}
+
+async function tambahProduk(){
+  const nama=document.getElementById('prod-nama').value.trim();
+  const harga=parseFloat(document.getElementById('prod-harga').value)||0;
+  const kategori=document.getElementById('prod-kategori').value;
+  const resepStr=document.getElementById('prod-resep').value;
+  if(!nama){toast('Nama produk wajib diisi','error');return;}
+  const resep=resepStr?resepStr.split(',').map(r=>{const[bahan,qty]=r.split(':');return{bahan:bahan.trim(),qty:parseFloat(qty)||0};}):[];
+  await dbAdd('produk',{nama,harga,kategori,resep});
+  closeModal('modal-produk');
+  toast(`Produk "${nama}" ditambahkan`);
+  await renderProduk();
+}
+
+async function hapusProduk(id){
+  await dbDelete('produk',id);
+  toast('Produk dihapus');
+  await renderProduk();
+}
+
+async function generateLaporan(){
+  const periode=document.getElementById('lap-periode').value;
+  const now=new Date();
+  let startDate=new Date();
+  if(periode==='hari')startDate.setHours(0,0,0,0);
+  else if(periode==='minggu')startDate.setDate(startDate.getDate()-7);
+  else{startDate.setDate(1);startDate.setHours(0,0,0,0);}
+
+  const trxAll=await dbGetAll('transaksi');
+  const inv=await dbGetAll('inventory');
+  const wasteAll=await dbGetAll('waste');
+
+  const trx=trxAll.filter(t=>new Date(t.createdAt)>=startDate);
+  const waste=wasteAll.filter(w=>new Date(w.createdAt)>=startDate);
+
+  const berhasil=trx.filter(t=>t.status==='Berhasil');
+  const pending=trx.filter(t=>t.status==='Pending');
+  const gagal=trx.filter(t=>t.status==='Gagal');
+  const totalRev=berhasil.reduce((s,t)=>s+t.total,0);
+  const totalWaste=waste.reduce((s,w)=>s+(w.nilaiEst||0),0);
+  const rekonRate=trx.length?Math.round((berhasil.length/trx.length)*100):0;
+
+  const byMetode={};
+  berhasil.forEach(t=>{byMetode[t.metode]=(byMetode[t.metode]||{count:0,total:0});byMetode[t.metode].count++;byMetode[t.metode].total+=t.total;});
+  const byProd={};
+  berhasil.forEach(t=>{byProd[t.produk]=(byProd[t.produk]||{count:0,total:0});byProd[t.produk].count+=(t.qty||1);byProd[t.produk].total+=t.total;});
+  const lowStock=inv.filter(i=>i.stok<=i.min);
+
+  const pLabel={'hari':'Hari Ini','minggu':'7 Hari Terakhir','bulan':'Bulan Ini'};
+  document.getElementById('laporan-content').innerHTML=`
+    <div class="grid4">
+      <div class="metric-card"><div class="metric-label">Total Revenue</div><div class="metric-val accent">${rupiah(totalRev)}</div><div class="metric-sub">${pLabel[periode]}</div></div>
+      <div class="metric-card"><div class="metric-label">Total Transaksi</div><div class="metric-val blue">${trx.length}</div><div class="metric-sub">${berhasil.length} berhasil</div></div>
+      <div class="metric-card"><div class="metric-label">Rekonsiliasi Rate</div><div class="metric-val ${rekonRate>=90?'success':rekonRate>=70?'warn':'danger'}">${rekonRate}%</div><div class="metric-sub">${pending.length} pending, ${gagal.length} gagal</div></div>
+      <div class="metric-card"><div class="metric-label">Est. Nilai Waste</div><div class="metric-val danger">${rupiah(totalWaste)}</div><div class="metric-sub">${waste.length} kejadian</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Revenue per Metode Pembayaran</span></div>
+        ${Object.entries(byMetode).map(([m,d])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(42,42,56,.4);">
+            <span style="font-size:12px;">${m}</span>
+            <div style="text-align:right;"><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s7-accent);">${rupiah(d.total)}</div><div style="font-size:10px;color:var(--s7-muted);">${d.count} transaksi</div></div>
+          </div>`).join('')||'<div style="color:var(--s7-muted);font-size:12px;padding:.5rem 0;">Belum ada data</div>'}
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Top Produk Terjual</span></div>
+        ${Object.entries(byProd).sort((a,b)=>b[1].total-a[1].total).slice(0,6).map(([p,d])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(42,42,56,.4);">
+            <span style="font-size:12px;">${p}</span>
+            <div style="text-align:right;"><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s7-accent);">${rupiah(d.total)}</div><div style="font-size:10px;color:var(--s7-muted);">${d.count} qty</div></div>
+          </div>`).join('')||'<div style="color:var(--s7-muted);font-size:12px;padding:.5rem 0;">Belum ada penjualan</div>'}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Status Inventory Saat Ini</span><span class="badge ${lowStock.length>0?'badge-danger':'badge-success'}">${lowStock.length>0?lowStock.length+' low stock':'Semua aman'}</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bahan</th><th>Kategori</th><th>Stok</th><th>Min</th><th>Status</th></tr></thead>
+          <tbody>${inv.map(i=>`<tr>
+            <td>${i.nama}</td>
+            <td style="font-size:11px;">${i.kategori}</td>
+            <td style="font-family:'DM Mono',monospace;">${i.stok} ${i.satuan}</td>
+            <td style="font-family:'DM Mono',monospace;color:var(--s7-muted);">${i.min} ${i.satuan}</td>
+            <td><span class="badge ${i.stok<=i.min?'badge-danger':'badge-success'}">${i.stok<=i.min?'LOW':'OK'}</span></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function populateProdukSelect(id){
+  const produk=await dbGetAll('produk');
+  const sel=document.getElementById(id);
+  if(!sel)return;
+  sel.innerHTML=produk.map(p=>`<option value="${p.nama}">${p.nama} — ${rupiah(p.harga)}</option>`).join('');
+}
+
+async function populateBahanSelect(id){
+  const inv=await dbGetAll('inventory');
+  const sel=document.getElementById(id);
+  if(!sel)return;
+  sel.innerHTML=inv.map(b=>`<option value="${b.id}">${b.nama} (${b.stok} ${b.satuan})</option>`).join('');
+}
+
+async function checkLowStock(){
+  const inv=await dbGetAll('inventory');
+  const low=inv.filter(i=>i.stok<=i.min);
+  const sbInv=document.getElementById('sb-inventory');
+  if(sbInv){
+    const existing=sbInv.querySelector('.sb-badge');
+    if(existing)existing.remove();
+    if(low.length>0){
+      const badge=document.createElement('span');
+      badge.className='sb-badge';badge.textContent=low.length;
+      sbInv.appendChild(badge);
+    }
+  }
+}
+
+async function init(){
+  const loadText=document.getElementById('loading-text');
+  try{
+    loadText.textContent='Menghubungkan ke IndexedDB...';
+    await initDB();
+    loadText.textContent='Memuat data operasional...';
+    await seedData();
+    loadText.textContent='Menyiapkan dashboard...';
+    await checkLowStock();
+    setTimeout(()=>{
+      document.getElementById('loading-screen').style.display='none';
+      document.getElementById('app').style.display='flex';
+      renderDashboard();
+    },2200);
+  }catch(e){
+    loadText.textContent='Error: '+e.message;
+    console.error(e);
+  }
+}
+
+init();
+</script>
